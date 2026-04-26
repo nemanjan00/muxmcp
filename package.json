@@ -1,0 +1,35 @@
+{
+  "name": "mcp-mux",
+  "version": "0.1.0",
+  "description": "Transparent stdio MCP proxy that multiplexes one wrapped MCP server into multiple independent instances.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "proxy",
+    "multiplex",
+    "stdio",
+    "claude"
+  ],
+  "license": "MIT",
+  "author": "nemanjan00 <nemanjan00@gmail.com>",
+  "bin": {
+    "mcp-mux": "bin/mcp-mux.js"
+  },
+  "main": "src/index.js",
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/integration.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nemanjan00/mcp-mux"
+  }
+}
