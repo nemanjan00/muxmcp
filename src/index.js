@@ -22,6 +22,9 @@ const childArgs = argv.slice(sep + 2);
 
 const log = (...a) => process.stderr.write('[mux] ' + a.join(' ') + '\n');
 
+log(`wrapping: ${childCmd} ${childArgs.join(' ')}`);
+log('ready, waiting for JSON-RPC on stdin');
+
 class Instance {
   constructor(id) {
     this.id = id;
@@ -56,7 +59,12 @@ class Instance {
       this.pending.clear();
     });
 
-    this.proc.on('error', (e) => log(`instance ${this.id} spawn error: ${e.message}`));
+    this.proc.on('error', (e) => {
+      log(`instance ${this.id} spawn error: ${e.message}`);
+      this.dead = true;
+      for (const { reject } of this.pending.values()) reject(e);
+      this.pending.clear();
+    });
   }
 
   request(method, params) {
