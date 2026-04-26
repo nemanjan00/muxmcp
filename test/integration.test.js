@@ -1,11 +1,11 @@
-// End-to-end test: spawn mcp-mux wrapping the fake MCP server, drive it
+// End-to-end test: spawn muxmcp wrapping the fake MCP server, drive it
 // over stdio, assert per-instance isolation across tools/resources/prompts.
 
 const { spawn } = require('child_process');
 const path = require('path');
 const assert = require('assert');
 
-const BIN = path.join(__dirname, '..', 'bin', 'mcp-mux.js');
+const BIN = path.join(__dirname, '..', 'bin', 'muxmcp.js');
 const FAKE = path.join(__dirname, 'fake-server.js');
 
 class Client {

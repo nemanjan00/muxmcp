@@ -1,4 +1,4 @@
-# mcp-mux
+# muxmcp
 
 Transparent stdio MCP proxy that multiplexes one wrapped MCP server into
 multiple independent instances.
@@ -10,14 +10,14 @@ clobbers the first. The radare2 MCP server is a typical example — it can
 analyze one binary at a time, which makes cross-referencing two binaries
 in the same conversation awkward.
 
-`mcp-mux` wraps any stdio MCP server and exposes it as a multi-instance
+`muxmcp` wraps any stdio MCP server and exposes it as a multi-instance
 service. The client gets a `spawn_instance` tool that returns an
 `instance_id`; every subsequent call is routed to the chosen instance.
 
 ## Install
 
 ```sh
-npm install -g mcp-mux
+npm install -g muxmcp
 ```
 
 Requires Node.js 18+. No runtime dependencies.
@@ -25,25 +25,25 @@ Requires Node.js 18+. No runtime dependencies.
 ## Usage
 
 ```sh
-mcp-mux -- <server-cmd> [server-args...]
+muxmcp -- <server-cmd> [server-args...]
 ```
 
 Everything after `--` is the wrapped server's command line. Example with
 the radare2 MCP server:
 
 ```sh
-mcp-mux -- r2-mcp
+muxmcp -- r2-mcp
 ```
 
 In your MCP client config (e.g. Claude Desktop), instead of pointing at
-`r2-mcp` directly, point at `mcp-mux` with `r2-mcp` as the wrapped
+`r2-mcp` directly, point at `muxmcp` with `r2-mcp` as the wrapped
 command:
 
 ```json
 {
   "mcpServers": {
     "r2": {
-      "command": "mcp-mux",
+      "command": "muxmcp",
       "args": ["--", "r2-mcp"]
     }
   }

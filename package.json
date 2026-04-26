@@ -1,5 +1,5 @@
 {
-  "name": "mcp-mux",
+  "name": "muxmcp",
   "version": "0.1.0",
   "description": "Transparent stdio MCP proxy that multiplexes one wrapped MCP server into multiple independent instances.",
   "keywords": [
@@ -13,7 +13,7 @@
   "license": "MIT",
   "author": "nemanjan00 <nemanjan00@gmail.com>",
   "bin": {
-    "mcp-mux": "bin/mcp-mux.js"
+    "muxmcp": "bin/muxmcp.js"
   },
   "main": "src/index.js",
   "files": [
@@ -30,6 +30,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/nemanjan00/mcp-mux"
+    "url": "https://github.com/nemanjan00/muxmcp"
   }
 }

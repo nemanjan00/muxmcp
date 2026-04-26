@@ -14,7 +14,7 @@ const readline = require('readline');
 const argv = process.argv.slice(2);
 const sep = argv.indexOf('--');
 if (sep === -1 || sep === argv.length - 1) {
-  process.stderr.write('Usage: mcp-mux -- <server-cmd> [args...]\n');
+  process.stderr.write('Usage: muxmcp -- <server-cmd> [args...]\n');
   process.exit(2);
 }
 const childCmd = argv[sep + 1];
@@ -89,7 +89,7 @@ async function spawnInstance() {
   const initParams = clientInitParams || {
     protocolVersion: '2024-11-05',
     capabilities: {},
-    clientInfo: { name: 'mcp-mux', version: '0.1' },
+    clientInfo: { name: 'muxmcp', version: '0.1' },
   };
   const initRes = await inst.request('initialize', initParams);
   inst.capabilities = (initRes.result && initRes.result.capabilities) || {};
@@ -202,7 +202,7 @@ async function handleRequest(req) {
         ok({
           protocolVersion: (params && params.protocolVersion) || '2024-11-05',
           capabilities: caps,
-          serverInfo: { name: 'mcp-mux', version: '0.1' },
+          serverInfo: { name: 'muxmcp', version: '0.1' },
         });
         return;
       }

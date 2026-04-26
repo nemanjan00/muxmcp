@@ -1,6 +1,6 @@
 // Minimal fake MCP server used by the integration test.
 // Stateful: `set` stores a value, `get` returns it. Per-instance
-// isolation is the whole point of mcp-mux, so the test verifies that
+// isolation is the whole point of muxmcp, so the test verifies that
 // two instances don't see each other's state.
 
 const readline = require('readline');
