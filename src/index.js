@@ -93,6 +93,7 @@ async function spawnInstance() {
   };
   const initRes = await inst.request('initialize', initParams);
   inst.capabilities = (initRes.result && initRes.result.capabilities) || {};
+  inst.serverInfo = (initRes.result && initRes.result.serverInfo) || null;
   inst.notify('notifications/initialized', {});
   return id;
 }
@@ -202,7 +203,7 @@ async function handleRequest(req) {
         ok({
           protocolVersion: (params && params.protocolVersion) || '2024-11-05',
           capabilities: caps,
-          serverInfo: { name: 'muxmcp', version: '0.1' },
+          serverInfo: tmpl.serverInfo || { name: 'muxmcp', version: '0.1' },
         });
         return;
       }
